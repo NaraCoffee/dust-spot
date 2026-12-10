@@ -2,6 +2,9 @@ import React, { useEffect, useRef } from 'react'
 import useKakaoLoader from '../hooks/useKakaoLoader'
 import { useFavoritesContext } from '../contexts/FavoritesContext'
 
+export const getMapUrl = (spot) =>
+  `https://map.kakao.com/link/map/${encodeURIComponent(`${spot.name} 측정소`)},${spot.lat},${spot.lng}`
+
 const getPm10Grade = (v) => {
   if (v <= 30) return '좋음'
   if (v <= 80) return '보통'
@@ -16,6 +19,7 @@ const makeInfoHtml = (spot, fav) => `
     <div class="text-xs text-slate-700 mt-1.5 whitespace-nowrap">
       PM10 <b>${spot.pm10}</b>㎍/㎥ (${getPm10Grade(spot.pm10)}) · PM2.5 <b>${spot.pm25}</b>㎍/㎥
     </div>
+    <a href="${getMapUrl(spot)}" target="_blank" rel="noreferrer" class="mt-2 inline-block rounded bg-yellow-300 px-2 py-0.5 text-xs font-semibold text-slate-900">지도 크게 보기</a>
   </div>
 `
 
