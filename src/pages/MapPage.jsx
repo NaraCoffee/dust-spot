@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import MapView, { getMapUrl } from '../components/MapView'
+import MapView, { getPharmacyUrl } from '../components/MapView'
 import dustData from '../assets/dust.json'
 import { useLocation } from 'react-router-dom'
 import { useFavoritesContext } from '../contexts/FavoritesContext'
@@ -128,13 +128,13 @@ const MapPage = () => {
                     </span>
                   </div>
                   <a
-                    href={getMapUrl(item)}
+                    href={getPharmacyUrl(item)}
                     target="_blank"
                     rel="noreferrer"
                     onClick={(e) => e.stopPropagation()}
                     className="mt-2 inline-block rounded bg-yellow-300 px-2 py-0.5 text-xs font-semibold text-slate-900"
                   >
-                    지도 크게 보기
+                    주변 약국
                   </a>
                 </div>
                 <span
